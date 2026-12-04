@@ -1,11 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import vm from 'node:vm';
-import {defaults,calculate,formatDimension} from './geometry.js';
-const source=readFileSync(new URL('./app.js',import.meta.url),'utf8');
-const functions=source.slice(source.indexOf('function orderIsometricFaces('),source.indexOf('function syncOrientation()'));
-function render(p,detail,visibility={frame:true,strainer:true,canvas:true}){const context={p,isometricVisibility:visibility,f:n=>formatDimension(n,'mm'),svg:content=>content};vm.createContext(context);vm.runInContext(functions,context);return context.isometric(calculate(p),detail);}
+import {defaults,calculate} from '../public/js/geometry.js';
+import {renderIsometric} from '../public/js/isometric.js';
+function render(p,detail,visibility={frame:true,strainer:true,canvas:true}){return renderIsometric(p,calculate(p),{detail,unit:'mm',visibility});}
 function contains(points,x,y){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [xi,yi]=points[i],[xj,yj]=points[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;}return inside;}
 test('canvas occludes the strainer in full and enlarged isometric views',()=>{
 for(const p of [defaults,{...defaults,width:508,height:406.4},{...defaults,face:8,gap:10,inset:10},{...defaults,inset:0}])for(const detail of [false,true]){

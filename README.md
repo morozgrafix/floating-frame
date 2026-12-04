@@ -42,6 +42,27 @@ The outer frame's rear rabbet allows the flat strainer's outside edge to extend 
 
 All eight pieces have opposing 45-degree miters. Cut list widths for the outer rails are their full front-to-back stock depth; for the strainer they are the flat strip width. Cut sizes are finished dimensions. No kerf, rough stock allowance, board optimization, hardware sizing, or structural load calculation is included. Inch display rounding can affect fit where dimensions lie between sixteenths; use millimeter mode for the unrounded design dimensions (displayed to 0.01 mm). Drawings are dimensioned illustrations, not full-size cutting templates.
 
-## Hosting later
+## Project structure
 
-Serve `index.html`, `style.css`, `app.js`, and `geometry.js` using any static web host at its root. `server.mjs` is a development convenience and is not required for static hosting. Local storage is scoped to each browser and origin; it does not synchronize between devices. No deployment has been configured.
+```text
+public/                  Website files; the only directory published
+  index.html             Page layout and assembly instructions
+  css/style.css          Screen and print styles
+  js/app.js              Controls, local settings, and 2D drawings
+  js/geometry.js         Dimensions, unit handling, and cut calculations
+  js/isometric.js        Isometric geometry, visibility, and SVG rendering
+  .nojekyll              Disable Jekyll processing on static hosts
+tests/                  Geometry and renderer tests
+scripts/server.mjs      Local development server
+.github/workflows/      Test and GitHub Pages deployment workflow
+```
+
+## Hosting
+
+Serve the contents of `public/` using any static web host. Asset paths are relative, so the app works at a domain root or under a repository path such as `/floating-frame/`. The local Node server is only a development convenience and is not needed online.
+
+The workflow in `.github/workflows/deploy.yml` runs tests before publishing only `public/` to GitHub Pages. It runs on pushes to `main` and can also be started manually. To enable it, select **Settings → Pages → Source → GitHub Actions** in the repository, then push the workflow or start it from the Actions tab. No dependencies need to be installed before running tests.
+
+This workflow follows the [GitHub Pages custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). It has been prepared locally; this reorganization does not itself enable or deploy the hosted site.
+
+Settings are stored per browser and origin and do not synchronize between devices. The hosted app will start with its own saved settings, separate from localhost.

@@ -38,6 +38,18 @@
 - Small, focused commits with descriptive messages
 - Never force push
 
+## Versioning and releases
+
+- Version project changes automatically whenever the user requests a commit. Do not wait for a reminder.
+- Use Semantic Versioning in `package.json`. During the current beta series, advance the prerelease number for each new release: `0.1.0-beta.1`, `0.1.0-beta.2`, and so on, unless the user specifies another version.
+- Make one version bump for the complete requested change, not for every intermediate edit. Do not bump again if that change already has its release version.
+- For stable releases, use patch for fixes, minor for backward-compatible features, and major for breaking changes.
+- Update `CHANGELOG.md` with the version, release date, concrete changes, and validation results.
+- Run the relevant checks before committing. Include the version and a detailed change summary in the commit message.
+- Create an annotated Git tag named `v<version>` on the release commit. Keep the package version, changelog, and tag consistent.
+- When a push is authorized, push the commit and its release tag. Never overwrite a published tag or force-push.
+- Report the released version, commit, tag, and push status to the user.
+
 ## Response Style
 
 - always respond with clear & concise messages

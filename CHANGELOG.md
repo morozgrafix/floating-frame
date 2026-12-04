@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-beta.2 — 2026-12-03
+
+- Separate website assets into `public/`, tests into `tests/`, and the local server into `scripts/`.
+- Extract isometric rendering into its own module and import it directly in tests.
+- Use relative asset paths for GitHub Pages and update local server routes.
+- Add a workflow that runs tests before publishing only `public/` to GitHub Pages.
+- Document the project structure, hosting setup, and automatic release versioning rules.
+
+Validation: all eight tests pass; 64 renderer outputs match the previous version exactly. Local HTTP routes and asset paths at the domain root and repository subpath were checked. Browser visual and PDF layout verification remain pending.
+
 ## 0.1.0-beta.1 — 2026-12-03
 
 First beta of the local floating-frame woodworking planner.
