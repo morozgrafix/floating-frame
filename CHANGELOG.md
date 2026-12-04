@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 — 2026-12-03
+
+- Add a footer copyright notice for Sergey Morozov - morozgrafix with an automatically updated year.
+- Add named JSON configuration export and import, preserving full-precision dimensions, display units, orientation, drawing view, and part visibility.
+- Validate imported files before replacing current settings; reject malformed files, unsupported format versions, invalid dimensions, and files larger than 64 KB.
+- Recalculate the rabbet and cut list when a configuration loads, and remember the configuration name locally.
+- Document the JSON format and serve the new configuration module locally.
+
+Validation: all 18 automated tests pass. Local HTTP checks confirm configuration controls and module routes. Browser verification remains pending.
+
 ## 0.1.0-beta.3 — 2026-12-03
 
 - Adopt the MIT License with copyright attributed to Sergey Morozov - morozgrafix.

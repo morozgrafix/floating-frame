@@ -15,3 +15,7 @@
 @media print{.isometric-print{break-before:page}}
 
 .isometric-controls{margin:16px 0 0}.isometric-controls input{border-radius:3px}@media print{.isometric-controls{display:none}}
+
+.configuration-files{border-block:1px solid var(--line);padding:0 0 12px;margin-top:22px}.configuration-actions{display:flex;gap:8px;margin-top:12px}.configuration-actions button{flex:1;padding:10px 8px;font-size:14px}.configuration-files .configuration-error{color:#873d20}button:disabled{opacity:.5;cursor:not-allowed}
+
+footer{flex-wrap:wrap;gap:12px}footer #copyright{max-width:none}

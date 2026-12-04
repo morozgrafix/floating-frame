@@ -25,6 +25,12 @@ The app uses native JavaScript modules and SVG drawings. It has no external libr
 - Print / Save PDF produces a workshop sheet and a separate drawing page. Select paper size and Save as PDF in the browser print dialog.
 - Responsive layout, including phone-width controls and horizontally scrollable cut list.
 
+## Save and load configurations
+
+Enter an optional configuration name and select **Save JSON** to download a file. Select **Load JSON** to restore a previously exported configuration. Files stay on your device; no upload or account is required. Loading replaces the current settings only after the file passes validation. Save the current design first if you want to keep it.
+
+The JSON format records `format: "floating-frame"` and `schemaVersion: 1`, all eight input dimensions in millimeters at full precision, the display unit, orientation, drawing view, part visibility, and configuration name. The rabbet and cut list are recalculated when loading. Invalid files, unsupported versions, and files larger than 64 KB are rejected.
+
 ## Construction model
 
 All internal calculations use millimeters without rounding. Let `W`, `H`, `C` be canvas width, height, and depth; `F` the outer frame thickness visible from the front; `G` the uniform gap per side; `I` the canvas face inset; `S` the strainer strip width; `T` the strainer thickness; and `R` the rabbet overlap.
@@ -49,6 +55,7 @@ public/                  Website files; the only directory published
   index.html             Page layout and assembly instructions
   css/style.css          Screen and print styles
   js/app.js              Controls, local settings, and 2D drawings
+  js/configuration.js    JSON configuration validation and serialization
   js/geometry.js         Dimensions, unit handling, and cut calculations
   js/isometric.js        Isometric geometry, visibility, and SVG rendering
   .nojekyll              Disable Jekyll processing on static hosts

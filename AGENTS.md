@@ -41,7 +41,7 @@
 ## Versioning and releases
 
 - Version project changes automatically whenever the user requests a commit. Do not wait for a reminder.
-- Use Semantic Versioning in `package.json`. During the current beta series, advance the prerelease number for each new release: `0.1.0-beta.1`, `0.1.0-beta.2`, and so on, unless the user specifies another version.
+- Use Semantic Versioning in `package.json` and honor any version explicitly requested by the user. The project has moved to stable version numbers starting with `0.1.1`; do not return to beta numbering unless requested. For a future prerelease series, advance its prerelease number for each release.
 - Make one version bump for the complete requested change, not for every intermediate edit. Do not bump again if that change already has its release version.
 - For stable releases, use patch for fixes, minor for backward-compatible features, and major for breaking changes.
 - Update `CHANGELOG.md` with the version, release date, concrete changes, and validation results.
