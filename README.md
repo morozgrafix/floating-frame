@@ -66,3 +66,13 @@ The workflow in `.github/workflows/deploy.yml` runs tests before publishing only
 This workflow follows the [GitHub Pages custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). It has been prepared locally; this reorganization does not itself enable or deploy the hosted site.
 
 Settings are stored per browser and origin and do not synchronize between devices. The hosted app will start with its own saved settings, separate from localhost.
+
+## License
+
+Copyright (c) 2026 Sergey Morozov - morozgrafix.
+
+Licensed under the [MIT License](LICENSE). You may use, modify, share, and use this software commercially, provided copies or substantial portions retain the copyright and license notices. The software is provided without warranty.
+
+Original source: https://github.com/morozgrafix/floating-frame
+
+A copy of the license is also included in `public/LICENSE` so the hosted application carries its license notice.

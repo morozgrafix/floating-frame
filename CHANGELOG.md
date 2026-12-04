@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-beta.3 — 2026-12-03
+
+- Adopt the MIT License with copyright attributed to Sergey Morozov - morozgrafix.
+- Include the license in both the repository and hosted website, document its terms, and declare it in package metadata.
+- Serve the hosted license as plain text from the local development server.
+- Restore `contents: read` in the Pages deploy job so checkout can access a private repository.
+
+Validation: all eight automated tests and the server syntax check pass. Repository and hosted license files match. The GitHub Actions deployment must be verified after pushing.
+
 ## 0.1.0-beta.2 — 2026-12-03
 
 - Separate website assets into `public/`, tests into `tests/`, and the local server into `scripts/`.
