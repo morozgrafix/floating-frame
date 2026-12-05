@@ -1,1 +1,1 @@
-{"name":"floating-frame","version":"0.1.1","private":true,"license":"MIT","type":"module","scripts":{"dev":"node scripts/server.mjs","test":"node --test"}}
+{"name":"floating-frame","version":"0.1.2","private":true,"license":"MIT","type":"module","scripts":{"dev":"node scripts/server.mjs","test":"node --test"}}

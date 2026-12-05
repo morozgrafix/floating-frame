@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-04
+
+- Request the full text keyboard for inch measurement fields on mobile, allowing fractions and mixed numbers such as `1/2` and `1 3/8`.
+- Keep the decimal keypad for millimeter fields.
+
+Validation: all 18 automated tests and the app JavaScript syntax check pass. On-device keyboard verification remains pending.
+
 ## 0.1.1 — 2026-12-03
 
 - Add a footer copyright notice for Sergey Morozov - morozgrafix with an automatically updated year.
